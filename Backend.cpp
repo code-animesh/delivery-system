@@ -222,7 +222,11 @@ int main() {
     cout << " Open: http://localhost:8080\n";
     cout << "====================================\n";
 
-    svr.listen("0.0.0.0", 8080);
+    int port = 8080;
+if (const char* p = getenv("PORT")) {
+    port = stoi(p);
+}
+svr.listen("0.0.0.0", port);
 
     return 0;
 }
