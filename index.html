@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery Priority System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+        }
+        .container {
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 500px;
+        }
+        h2 { text-align: center; color: #ff4757; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-size: 14px; }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            background-color: #2d2d2d;
+            color: white;
+            box-sizing: border-box;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        button:hover { background-color: #ff6b81; }
+        .process-btn { background-color: #2ed573; margin-top: 20px;}
+        .process-btn:hover { background-color: #7bed9f; }
+        hr { border-color: #333; margin: 25px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Manual Priority Dispatcher</h2>
+    
+    <form action="/add" method="POST">
+        <div class="form-group">
+            <label for="orderId">Order ID</label>
+            <input type="number" id="orderId" name="orderId" required>
+        </div>
+        <div class="form-group">
+            <label for="name">Customer Name</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="distance">Distance (km)</label>
+            <input type="number" id="distance" name="distance" min="1" required>
+        </div>
+        <div class="form-group">
+            <label for="timestamp">Time of Order (e.g., 1 for earliest, 5 for latest)</label>
+            <input type="number" id="timestamp" name="timestamp" required>
+        </div>
+        <div class="form-group checkbox-group">
+            <input type="checkbox" id="vip" name="vip" value="true">
+            <label for="vip" style="margin: 0;">VIP Customer</label>
+        </div>
+        <button type="submit">Place Manual Order</button>
+    </form>
+
+    <hr>
+
+    <form action="/process" method="POST">
+        <button type="submit" class="process-btn">Process Next Highest Priority Order</button>
+    </form>
+</div>
+
+</body>
+</html>
